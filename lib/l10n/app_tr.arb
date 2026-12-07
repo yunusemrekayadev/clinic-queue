@@ -54,5 +54,10 @@
   "dark": "Koyu",
   "english": "English",
   "turkish": "Türkçe",
-  "preferencesError": "Tercih kaydedilemedi."
+  "preferencesError": "Tercih kaydedilemedi.",
+  "patientInfo": "Size atanan sırayı takip edin ve çağrıldığını görün.",
+  "showPassword": "Parolayı göster",
+  "hidePassword": "Parolayı gizle",
+  "appearanceInfo": "Cihazı izleyin veya sabit bir tema seçin.",
+  "languageInfo": "Uygulamada kullanılacak dili seçin."
 }

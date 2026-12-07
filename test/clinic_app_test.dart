@@ -112,7 +112,7 @@ void main() {
       final repo = DemoClinicRepository();
       addTearDown(repo.close);
       await start(tester, repo);
-      await tap(tester, find.text('Settings'));
+      await tap(tester, find.byTooltip('Settings'));
       await tap(tester, find.text('Dark'));
       await tap(tester, find.text('Türkçe'));
       final title = find.text('Ayarlar');

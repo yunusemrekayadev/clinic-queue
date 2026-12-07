@@ -41,23 +41,41 @@ class _LaunchClinicState extends State<LaunchClinic> {
                 : Builder(
                     builder: (context) {
                       final s = AppLocalizations.of(context)!;
+                      final scheme = Theme.of(context).colorScheme;
                       return Padding(
                         padding: const EdgeInsets.all(24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            Container(
+                              width: 72,
+                              height: 72,
+                              decoration: BoxDecoration(
+                                color: scheme.errorContainer,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.cloud_off_rounded,
+                                size: 34,
+                                color: scheme.onErrorContainer,
+                              ),
+                            ),
+                            const SizedBox(height: 18),
                             Text(
                               s.configurationError,
                               textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.titleMedium,
                             ),
-                            TextButton(
+                            const SizedBox(height: 16),
+                            FilledButton.icon(
                               onPressed: () {
                                 final next = bootstrapClinic();
                                 setState(() {
                                   _startup = next;
                                 });
                               },
-                              child: Text(s.retry),
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: Text(s.retry),
                             ),
                           ],
                         ),

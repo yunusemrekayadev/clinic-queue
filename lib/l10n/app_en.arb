@@ -68,5 +68,10 @@
   "dark": "Dark",
   "english": "English",
   "turkish": "Türkçe",
-  "preferencesError": "The preference could not be saved."
+  "preferencesError": "The preference could not be saved.",
+  "patientInfo": "Follow one assigned ticket and see when it is called.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "appearanceInfo": "Follow the device or pick a fixed theme.",
+  "languageInfo": "Choose the language used across the app."
 }

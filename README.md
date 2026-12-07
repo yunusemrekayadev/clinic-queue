@@ -6,9 +6,29 @@ Clinic Queue lets a patient follow their assigned queue ticket and gives a staff
 
 ## Screenshots
 
-| Patient ticket | Staff desk |
-| --- | --- |
-| <img src="docs/screenshots/patient-ticket.png" alt="Patient view with a called ticket and its status" width="300"> | <img src="docs/screenshots/staff-queue.png" alt="Staff desk with waiting, called, and deferred demo tickets" width="300"> |
+Light theme, English:
+
+| Welcome | Staff desk | Patient ticket | Settings |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/welcome.png" alt="Welcome screen with the gradient hero banner and patient and staff demo cards" width="200"> | <img src="docs/screenshots/staff-queue.png" alt="Staff desk with status counters and ticket cards with call, defer, and complete actions" width="200"> | <img src="docs/screenshots/patient-ticket.png" alt="Patient view with a large called ticket number, status pill, and go-to-desk prompt" width="200"> | <img src="docs/screenshots/settings.png" alt="Settings with an appearance segmented control and a language list" width="200"> |
+
+Dark theme, English:
+
+| Welcome | Staff desk | Patient ticket | Settings |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/welcome-dark.png" alt="Welcome screen in the dark theme" width="200"> | <img src="docs/screenshots/staff-queue-dark.png" alt="Staff desk in the dark theme" width="200"> | <img src="docs/screenshots/patient-ticket-dark.png" alt="Patient ticket in the dark theme" width="200"> | <img src="docs/screenshots/settings-dark.png" alt="Settings in the dark theme" width="200"> |
+
+Açık tema, Türkçe:
+
+| Karşılama | Personel masası | Hasta görünümü | Ayarlar |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/welcome-tr.png" alt="Welcome screen in Turkish with the light theme" width="200"> | <img src="docs/screenshots/staff-queue-tr.png" alt="Staff desk in Turkish with the light theme" width="200"> | <img src="docs/screenshots/patient-ticket-tr.png" alt="Patient ticket in Turkish with the light theme" width="200"> | <img src="docs/screenshots/settings-tr.png" alt="Settings in Turkish with the light theme" width="200"> |
+
+Koyu tema, Türkçe:
+
+| Karşılama | Personel masası | Hasta görünümü | Ayarlar |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/welcome-tr-dark.png" alt="Welcome screen in Turkish with the dark theme" width="200"> | <img src="docs/screenshots/staff-queue-tr-dark.png" alt="Staff desk in Turkish with the dark theme" width="200"> | <img src="docs/screenshots/patient-ticket-tr-dark.png" alt="Patient ticket in Turkish with the dark theme" width="200"> | <img src="docs/screenshots/settings-tr-dark.png" alt="Settings in Turkish with the dark theme" width="200"> |
 
 ## Features
 
@@ -16,13 +36,43 @@ Clinic Queue lets a patient follow their assigned queue ticket and gives a staff
 - Call a waiting ticket, defer or complete a called ticket, or call a deferred ticket again.
 - In Firebase mode, show when a snapshot comes from the in-memory cache and require a live transaction for updates. Cached calls omit the prompt to go to the desk.
 - Switch between English and Türkçe, with Light, Dark, and System appearance.
+- See queue counters for waiting, called, and deferred tickets on the staff desk, and a large color-coded ticket number in the patient view.
+- Use one Material 3 interface on phones and tablets, with status shown by text and icon as well as color, and screen-reader announcements for live changes.
 - Try both roles locally in Demo mode, or use Firebase Auth and Firestore through the Local Emulator Suite.
+
+## Design and theming
+
+The interface uses Material 3 with a calm teal and sky-blue clinic palette defined in `lib/core/theme.dart`. One `clinicTheme(Brightness)` function builds both the light and dark themes, so buttons, cards, inputs, segmented buttons, progress indicators, and snack bars share the same shapes and colors.
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Primary | `#0F766E` | `#5EEAD4` | Primary actions, selection, focus |
+| Hero gradient | `#0D9488` → `#0284C7` | `#134E4A` → `#0C4A6E` | Logo mark and page headers |
+| Waiting | `#0284C7` | `#38BDF8` | Tickets waiting to be called |
+| Called | `#059669` | `#34D399` | Tickets called to the desk |
+| Deferred | `#D97706` | `#FBBF24` | Deferred tickets |
+| Completed | `#64748B` | `#94A3B8` | Completed tickets |
+| Danger | `#DC2626` | `#F87171` | Errors and failed updates |
+
+Status colors live in the `ClinicPalette` theme extension, and `statusStyle` in `clinic_widgets.dart` maps every `TicketStatus` to one color pair and icon, so badges, counters, ticket numbers, and the patient prompt always agree. Shared building blocks such as `ClinicLogo`, `HeroBanner`, `QueueBadge`, `Notice`, `SectionLabel`, and `TicketNumber` are in `lib/features/queue/presentation/clinic_widgets.dart`. Status is never conveyed by color alone: each badge also carries an icon and a text label.
+
+The screenshots above are rendered at 390 × 844 logical pixels from the demo repository with Roboto and Material Icons.
+
+## Localization
+
+The app ships with English and Turkish. Strings live in ARB files under `lib/l10n/`, with `app_en.arb` as the template, and `flutter gen-l10n` generates `AppLocalizations` (the generated Dart files are not committed). Times use the active locale through `flutter_localizations`. The language defaults to English and can be changed in Settings, which stores the choice.
+
+To add a language, for example German:
+
+1. Copy `lib/l10n/app_en.arb` to `lib/l10n/app_de.arb`, set `"@@locale": "de"`, and translate the values. Keep the `{number}` and `{time}` placeholders.
+2. Run `flutter gen-l10n`.
+3. Accept the new code in `Preferences.load` and `PreferencesCubit.setLanguage` in `lib/core/preferences.dart`, add a name string such as `german` to the ARB files, and add an entry to the language list in `lib/features/queue/presentation/settings_page.dart`.
 
 ## Technology choices
 
 | Technology | Reason |
 | --- | --- |
-| Flutter and Material 3 | Provide responsive patient and desk views with text status labels and screen-reader announcements. |
+| Flutter and Material 3 | Provide responsive patient and desk views with a themed light and dark design, text status labels, and screen-reader announcements. |
 | Flutter Bloc and Cubit | Model session and queue loading, write progress, and failure states explicitly. |
 | Firestore and Firebase Auth | Stream ticket changes and enforce account-based access on the backend. |
 | get_it and go_router | Inject either repository through the same contract and define the guide and Settings routes. |
