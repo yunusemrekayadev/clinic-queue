@@ -1,0 +1,72 @@
+{
+  "@@locale": "en",
+  "appTitle": "Clinic Queue",
+  "settings": "Settings",
+  "demo": "Demo mode · Fictional tickets",
+  "chooseView": "Choose a demo view",
+  "patient": "Patient view",
+  "staff": "Staff desk",
+  "welcome": "Follow your queue ticket",
+  "welcomeInfo": "See when your ticket is called without staying by the desk.",
+  "staffInfo": "Call, defer, or complete active tickets.",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "leave": "Change view",
+  "yourTicket": "Your ticket",
+  "ticket": "Ticket {number}",
+  "@ticket": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "noTicket": "No ticket assigned",
+  "noTicketHelp": "Ask the front desk to assign a ticket to your account.",
+  "waiting": "Waiting",
+  "called": "Called",
+  "deferred": "Deferred",
+  "completed": "Completed",
+  "waitingHelp": "Keep this view open for updates.",
+  "calledHelp": "Please go to the front desk.",
+  "deferredHelp": "Your ticket can be called again by the desk.",
+  "completedHelp": "This ticket has been completed.",
+  "call": "Call",
+  "defer": "Defer",
+  "recall": "Call again",
+  "complete": "Complete",
+  "activeTickets": "Active tickets",
+  "emptyQueue": "No active tickets",
+  "live": "Synced with desk",
+  "localDemo": "Local simulation",
+  "cached": "Cached data · connection unavailable",
+  "waitingForSync": "Waiting for the desk to sync your ticket.",
+  "updated": "Last update: {time}",
+  "@updated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "retry": "Try again",
+  "credentialsError": "Check your email and password.",
+  "signInError": "Sign-in failed. Check your credentials and connection.",
+  "accessError": "Your account does not have access to this view.",
+  "loadError": "The queue could not be loaded.",
+  "saveError": "The ticket could not be updated.",
+  "staleError": "This ticket changed. Check its latest status and try again.",
+  "offlineWrite": "Reconnect to update a ticket.",
+  "signOutError": "Could not sign out. Try again.",
+  "configurationError": "The queue service could not start.",
+  "theme": "Appearance",
+  "language": "Interface language",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "english": "English",
+  "turkish": "Türkçe",
+  "preferencesError": "The preference could not be saved."
+}

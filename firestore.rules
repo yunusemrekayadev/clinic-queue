@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function staff() {
+      return request.auth != null && request.auth.token.get('queue_staff', false) == true;
+    }
+
+    function allowedTransition(from, to) {
+      return ((from == 'waiting' || from == 'deferred') && to == 'called')
+        || (from == 'called' && (to == 'deferred' || to == 'completed'));
+    }
+
+    match /tickets/{patientId} {
+      allow get: if staff() || (request.auth != null && request.auth.uid == patientId);
+      allow list: if staff() && request.query.limit != null && request.query.limit <= 100;
+
+      allow update: if staff()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'revision', 'updatedAt'])
+        && allowedTransition(resource.data.status, request.resource.data.status)
+        && request.resource.data.revision is int
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.updatedAt == request.time;
+
+      allow create, delete: if false;
+    }
+  }
+}

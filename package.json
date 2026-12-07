@@ -1,0 +1,20 @@
+{
+  "name": "clinic-queue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-clinic-queue",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-clinic-queue \"node --test backend/firestore.test.mjs\"",
+    "seed:emulator": "node backend/seed-emulator.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-admin": "14.5.1",
+    "firebase-tools": "15.38.1"
+  }
+}
